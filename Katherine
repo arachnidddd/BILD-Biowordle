@@ -34,7 +34,7 @@ def pick_secret_word(word_data, theme):
 
 def score_guess(guess, secret):
 
-    '''Checks each letter of the guess against the secret word and returns a list of
+    '''Checks each letter of the guess compared to the secret word and returns a list of
     'green' (right letter, right spot), 'yellow' (right letter, wrong spot),
     or 'gray' (letter not in the word). Repeated letters are handled correctly.'''
 
