@@ -51,7 +51,6 @@ def score_guess(guess, secret):
 
     return feedback
 
-
 def is_win(feedback):
 
     '''Returns True if every letter is green'''
@@ -60,8 +59,22 @@ def is_win(feedback):
         if color != 'green':
             return False
     return True
+    
+def play_game(word_data):
+    theme = get_todays_theme()
+    secret_word, definition = pick_secret_word(word_data, theme)
+    print('Today\'s theme:', theme)
 
-if is_win(feedback):
-    print('You got it right!')
-    break
-print('Try again tomorrow')
+    won = False
+    for attempt in range(max_guess):
+        guess = input('Guess ' + str(attempt + 1) + ': ').lower()   # makes guess
+        feedback = score_guess(guess, secret_word)                  # makes feedback
+        print(feedback)
+        if is_win(feedback):
+            print('You got it right!')
+            won = True
+            break
+
+    if not won:
+        print('Try again tomorrow. The word was', secret_word)
+    print('Definition:', definition)
