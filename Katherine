@@ -6,6 +6,7 @@ word_length = 5
 max_guess = 6
 THEMES = ['Cell Biology', 'Genetics and DNA', 'Anatomy', 'Ecology', 'Botany']
 
+
 def get_todays_theme():
 
     '''Picks the theme of the day. Monday = 0 ... Sunday = 6, and the
@@ -15,6 +16,7 @@ def get_todays_theme():
     theme = THEMES[day % len(THEMES)]
     return theme
 
+
 def pick_secret_word(word_data, theme):
 
     '''Filters the DataFrame to today's theme and returns a random word and its definition'''
@@ -23,7 +25,9 @@ def pick_secret_word(word_data, theme):
     chosen = theme_words.sample(1)
     secret = str(chosen['word'].values[0])
     definition = str(chosen['definition'].values[0])
+    
     return secret, definition
+
 
 def score_guess(guess, secret):
 
@@ -58,18 +62,21 @@ def is_win(feedback):
     for color in feedback:
         if color != 'green':
             return False
-    return True
     
+    return True
+
+
 def play_game(word_data):
     theme = get_todays_theme()
     secret_word, definition = pick_secret_word(word_data, theme)
     print('Today\'s theme:', theme)
 
     won = False
-    for attempt in range(max_guess):
+    for tries in range(max_guess):
         guess = input('Guess ' + str(attempt + 1) + ': ').lower()   # makes guess
         feedback = score_guess(guess, secret_word)                  # makes feedback
         print(feedback)
+
         if is_win(feedback):
             print('You got it right!')
             won = True
